@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dribbble - Design Inspiration</title>
+  <link rel="stylesheet" href="{% static 'gallery/style.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="/">dribbble</a>
+    <nav>
+      <a href="#shots">Inspiration</a>
+      <a href="#shots">Find Work</a>
+      <a href="#learn">Learn Design</a>
+      <a href="#pro">Go Pro</a>
+    </nav>
+    <div class="account">
+      <a href="/admin/">Sign In</a>
+      <a class="signup" href="/admin/">Sign Up</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">A PLACE TO CREATE</span>
+      <h1>Discover the world’s<br>top designers & creatives</h1>
+      <p>Explore inspiring work from the world’s best design community.</p>
+      <form class="search" method="get">
+        <input type="search" name="q" placeholder="Search design inspiration..." value="{{ query }}">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <div class="tags">
+        <span>Trending searches</span><a href="?q=website">website</a><a href="?q=branding">branding</a><a href="?q=mobile">mobile</a><a href="?q=illustration">illustration</a>
+      </div>
+    </section>
+
+    <section class="shots-section" id="shots">
+      <div class="section-heading">
+        <h2>Explore inspiring designs</h2>
+        <span>Popular shots</span>
+      </div>
+      <div class="shot-grid">
+        {% for shot in shots %}
+          <article class="shot-card">
+            <img src="{{ shot.image_url }}" alt="{{ shot.title }}">
+            <div class="shot-info">
+              <div><strong>{{ shot.title }}</strong><small>{{ shot.designer }}</small></div>
+              <span class="likes">♥ {{ shot.likes }}</span>
+            </div>
+          </article>
+        {% empty %}
+          <p>No designs found. Try another search.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="callout" id="learn">
+      <h2>Find your next design inspiration</h2>
+      <p>Explore creative ideas and discover work from talented designers.</p>
+      <a class="signup" href="#shots">Explore</a>
+    </section>
+  </main>
+
+  <footer id="pro">
+    <a class="logo" href="/">dribbble</a>
+    <p>Designed and developed by <strong>Your Name</strong> · Register No: <strong>Your Register Number</strong></p>
+    <small>Dribbble Clone — College Experiment</small>
+  </footer>
+</body>
+</html>
